@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}History | MW Solar{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    
+    <div class="flex justify-between items-end mb-8" data-aos="fade-down">
+        <div>
+            <h1 class="text-3xl font-bold text-white tracking-tight">Calculation History</h1>
+            <p class="text-gray-400 mt-1">Review and compare your previous solar investment projections.</p>
+        </div>
+        <div>
+            <a href="{% url 'calculator' %}" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-lg text-sm font-medium text-white transition-colors shadow-lg shadow-blue-500/20">
+                <i class="fa-solid fa-plus mr-2"></i> New
+            </a>
+        </div>
+    </div>
+
+    {% if calculations %}
+    <div class="glass-card rounded-2xl overflow-hidden border border-gray-800" data-aos="fade-up">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-900/50 text-gray-400 text-sm uppercase tracking-wider border-b border-gray-800">
+                        <th class="px-6 py-4 font-medium">Date</th>
+                        <th class="px-6 py-4 font-medium">Monthly Bill</th>
+                        <th class="px-6 py-4 font-medium">Investment</th>
+                        <th class="px-6 py-4 font-medium">20y Savings</th>
+                        <th class="px-6 py-4 font-medium">ROI</th>
+                        <th class="px-6 py-4 font-medium text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-800">
+                    {% for calc in calculations %}
+                    <tr class="hover:bg-gray-800/30 transition-colors group">
+                        <td class="px-6 py-4 text-sm text-gray-300">
+                            {{ calc.created_at|date:"M d, Y" }}
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium text-white">
+                            ₹{{ calc.monthly_bill|floatformat:0 }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-blue-400">
+                            ₹{{ calc.investment|floatformat:0 }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-green-400">
+                            ₹{{ calc.twenty_year|floatformat:0 }}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-purple-400">
+                            {{ calc.roi }}%
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button class="text-gray-500 hover:text-white transition-colors mr-3" title="View Details">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-red-400 transition-colors" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination placeholder -->
+        <div class="bg-gray-900/30 px-6 py-4 border-t border-gray-800 flex items-center justify-between">
+            <p class="text-sm text-gray-400">Showing <span class="font-medium text-white">{{ calculations|length }}</span> results</p>
+            <div class="flex space-x-2">
+                <button class="px-3 py-1 rounded border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 disabled:opacity-50" disabled>Previous</button>
+                <button class="px-3 py-1 rounded border border-gray-700 text-gray-400 hover:text-white hover:border-gray-500 disabled:opacity-50" disabled>Next</button>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card rounded-3xl p-12 text-center border border-gray-800" data-aos="zoom-in">
+        <div class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-6 shadow-inner">
+            <i class="fa-solid fa-folder-open text-2xl text-gray-500"></i>
+        </div>
+        <h2 class="text-xl font-bold text-white mb-2">No history found</h2>
+        <p class="text-gray-400 mb-6 max-w-sm mx-auto">You haven't made any solar investment calculations yet.</p>
+        <a href="{% url 'calculator' %}" class="inline-block px-6 py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-medium transition-colors border border-gray-700">
+            Create First Calculation
+        </a>
+    </div>
+    {% endif %}
+    
+</div>
+{% endblock %}
